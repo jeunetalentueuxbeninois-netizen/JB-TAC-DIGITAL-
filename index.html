@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JB-TAC DIGITAL</title>
+<meta name="claude:search" content="Site vitrine en français de JB-TAC DIGITAL, services numériques au Bénin : catalogue par département, formulaire de demande de devis, FAQ, conditions et confidentialité. Design bleu et blanc adapté au téléphone.">
+<style>
+:root{--fond:#f5f7fa;--carte:#fff;--texte:#14213d;--doux:#56627a;--bleu:#1559c1;--nuit:#0b2352;--trait:#d5dce8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--fond:#0c1322;--carte:#141d31;--texte:#e8edf7;--doux:#a5b0c6;--bleu:#6ea3ff;--trait:#2a3752}}
+:root[data-theme=dark]{color-scheme:dark;--fond:#0c1322;--carte:#141d31;--texte:#e8edf7;--doux:#a5b0c6;--bleu:#6ea3ff;--trait:#2a3752}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.55 system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nuit);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--nuit);z-index:9}
+nav{display:flex;gap:18px;overflow-x:auto;padding:14px 16px;white-space:nowrap}
+nav a{color:#fff;text-decoration:none}
+.hero{background:var(--nuit);color:#fff;padding:48px 20px 56px}
+.in{max-width:760px;margin:auto}
+h1{font-size:clamp(2rem,9vw,3.4rem);line-height:1.1;margin:0 0 16px}
+h2{color:var(--bleu);margin:0 0 14px;font-size:1.5rem}
+section{max-width:760px;margin:auto;padding:32px 20px;border-bottom:1px solid var(--trait)}
+details{background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:12px 14px;margin:8px 0}
+summary{font-weight:600;cursor:pointer}
+button,.btn{display:inline-block;background:#1559c1;color:#fff;border:0;border-radius:6px;padding:12px 18px;font:inherit;text-decoration:none;cursor:pointer}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--trait);border-radius:6px;background:var(--carte);color:var(--texte)}
+.doux{color:var(--doux)}footer{padding:24px 20px;text-align:center}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g>div{background:var(--carte);border:2px solid var(--trait);border-radius:14px;padding:8px;text-align:center}
+.g a{display:block;color:inherit;text-decoration:none;font-weight:700}.g span{display:block;font-size:64px;line-height:1.3}
+.g button{width:100%;margin-top:8px;font-size:1.3rem}
+.gros{display:block;margin:12px 0;padding:18px;border-radius:14px;color:#fff;text-decoration:none;font-size:1.4rem;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<header><nav><a href="#accueil">JB-TAC DIGITAL</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#devis">Devis</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></header>
+<div class="hero" id="accueil"><div class="in"><h1>Le numérique au service de vos ambitions</h1><p>Sites Internet, applications, intelligence artificielle et accompagnement, depuis le Bénin, pour les particuliers, les entreprises et les organisations.</p><a class="gros" style="background:#0b6b3a" href="https://wa.me/2290147408852" target="_blank" rel="noopener">🎤 💬 Parler sur WhatsApp</a><a class="gros" style="background:#1559c1" href="tel:+2290147408852">📞 Appeler</a></div></div>
+<section id="images"><h2>👇 Touchez une image</h2><div class="g" id="tuiles"></div></section>
+<section id="apropos"><h2>À propos</h2><p>JB-TAC DIGITAL est un projet d’entreprise numérique porté par Akossou GERODE GBENAKPON. Notre but : des solutions simples, utiles et adaptées aux réalités locales.</p></section>
+<section id="services"><h2>Nos services et départements</h2><div id="liste"></div></section>
+<section id="solutions"><h2>Nos solutions</h2><p>Vendre en ligne, gérer clients et stocks, automatiser les tâches répétitives, former votre équipe. Nous partons de votre besoin avant de proposer un outil.</p></section>
+<section id="realisations"><h2>Nos réalisations</h2><p class="doux">Les premiers projets seront présentés ici après leur livraison.</p></section>
+<section id="tarifs"><h2>Nos tarifs</h2><p>Chaque prestation est chiffrée en FCFA sur devis. Aucun montant n’engage les parties avant validation écrite du devis.</p></section>
+<section id="devis"><h2>Demander un devis ou commander</h2>
+<form id="f">
+<label for="s">Service</label><select id="s"></select>
+<label for="n">Votre nom</label><input id="n" required>
+<label for="t">Votre téléphone</label><input id="t" type="tel" required>
+<label for="a">Domaine d’activité</label><input id="a">
+<label for="b">Votre besoin (pages, fonctions, logo, nom de domaine)</label><textarea id="b" rows="4" required></textarea>
+<label for="d">Délai souhaité</label><input id="d">
+<p><button>Préparer ma demande</button></p></form>
+<div id="r" hidden><p id="etat" role="status"></p><textarea id="m" rows="8" readonly></textarea></div></section>
+<section id="faq"><h2>Questions fréquentes</h2>
+<details><summary>Combien coûte un site ?</summary><p>Le prix dépend des pages et des fonctions. Demandez un devis.</p></details>
+<details><summary>Comment payer ?</summary><p>Les moyens de paiement sont précisés avec le devis. Le paiement en ligne n’est pas encore disponible.</p></details></section>
+<section id="contact"><h2>Contact</h2><p id="c">Bénin. Les coordonnées seront publiées prochainement.</p></section>
+<section id="cgu"><h2>Conditions et confidentialité</h2>
+<details><summary>Conditions générales (projet)</summary><p>Une commande est confirmée après acceptation du devis. Celui-ci fixe le prix, le délai, le paiement et les corrections incluses.</p></details>
+<details><summary>Politique de confidentialité (projet)</summary><p>Ce formulaire n’enregistre et n’envoie rien tout seul. Les informations que vous nous transmettez servent uniquement à répondre à votre demande.</p></details></section>
+<footer class="doux">JB-TAC DIGITAL, Bénin</footer>
+<script>
+// À remplir : numéro au format international, chiffres seuls (229...)
+const WHATSAPP="2290147408852";
+const D={"Développement web":"Site vitrine, boutique en ligne, portail, réservation","Applications":"Android, web, gestion, éducation, sur mesure","Intelligence artificielle":"Assistants, chatbots, automatisation, documents","Design et création":"Logo, affiche, flyer, carte, catalogue, identité","Gestion des entreprises":"Clients, stocks, commandes, finances, tableaux de bord","Marketing digital":"Réseaux sociaux, contenus, publicité, visibilité","Formation numérique":"Informatique, outils, IA, accompagnement"};
+const $=i=>document.getElementById(i);
+for(const [img,nom,voix] of [
+["🌐","Site Internet","Un site Internet, pour montrer votre activité à tout le monde."],
+["📱","Application","Une application sur le téléphone, pour vos clients ou votre travail."],
+["🤖","Robot intelligent","Un assistant intelligent, qui vous aide à répondre et à travailler."],
+["🎨","Affiche et logo","Des affiches, des logos et des cartes, pour faire connaître votre commerce."],
+["📦","Gérer mon commerce","Suivre votre argent, vos marchandises et vos clients."],
+["📣","Publicité","De la publicité sur Internet, pour avoir plus de clients."],
+["🎓","Formation","Apprendre à utiliser le téléphone et l’ordinateur."],
+["❓","Autre chose","Vous voulez autre chose ? Touchez l’image et dites-nous."]]){
+ const c=document.createElement("div");
+ c.innerHTML=`<a target="_blank" rel="noopener" href="https://wa.me/2290147408852?text=${encodeURIComponent("Bonjour, je suis intéressé par : "+img+" "+nom)}"><span aria-hidden="true">${img}</span>${nom}</a>`;
+ if("speechSynthesis" in window){
+  const b=document.createElement("button");b.textContent="🔊";b.setAttribute("aria-label","Écouter : "+nom);
+  b.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(voix+" Pour nous contacter, touchez l’image.");u.lang="fr-FR";u.rate=.85;speechSynthesis.speak(u)};
+  c.append(b);
+ }
+ $("tuiles").append(c);
+}
+for(const [k,v] of Object.entries(D)){
+ $("s").add(new Option(k));
+ const e=document.createElement("details");
+ e.innerHTML=`<summary>${k}</summary><p>${v}</p><p class="doux">Prix et délai sur devis.</p><a class="btn" href="#devis">Demander un devis</a>`;
+ e.querySelector("a").onclick=()=>$("s").value=k;
+ $("liste").append(e);
+}
+if(WHATSAPP){$("c").innerHTML=`<a class="btn" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Écrire sur WhatsApp</a><br><br>📞 +229 01 47 40 88 52<br>✉️ <a href="mailto:Jeunetalentueuxbeninois@gmail.com" style="color:var(--bleu);overflow-wrap:anywhere">Jeunetalentueuxbeninois@gmail.com</a>`}
+$("f").onsubmit=async e=>{
+ e.preventDefault();
+ const txt=`Demande de devis JB-TAC DIGITAL\nService : ${$("s").value}\nNom : ${$("n").value}\nTéléphone : ${$("t").value}\nActivité : ${$("a").value}\nBesoin : ${$("b").value}\nDélai : ${$("d").value}`;
+ $("m").value=txt;$("r").hidden=false;
+ let msg="Demande prête mais pas encore envoyée. Copiez le texte ci-dessous et transmettez-le.";
+ try{await navigator.clipboard.writeText(txt);msg="Demande copiée, pas encore envoyée. Collez-la dans votre message à JB-TAC DIGITAL."}catch(_){}
+ $("etat").textContent=msg;
+ if(WHATSAPP){const l=document.createElement("a");l.className="btn";l.target="_blank";l.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;l.textContent="Envoyer par WhatsApp";$("etat").append(document.createElement("br"),l)}
+};
+</script>
+</body>
+</html>
